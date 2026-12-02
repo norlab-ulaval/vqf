@@ -1,22 +1,25 @@
-# SPDX-FileCopyrightText: 2021 Daniel Laidig <laidig@control.tu-berlin.de>
-#
-# SPDX-License-Identifier: MIT
-
 cmake_minimum_required(VERSION 3.10)
+project(vqf)
 
-project(vqf
-    VERSION 2.1.2
-    DESCRIPTION "A Versatile Quaternion-based Filter for IMU Orientation Estimation"
-    HOMEPAGE_URL "https://vqf.readthedocs.io"
-    LANGUAGES CXX)
-
-option(BUILD_SHARED_LIBS "Build using shared libraries")
-option(VQF_BUILD_EXAMPLES "Build vqf examples")
-option(VQF_SINGLE_PRECISION "Use single precision floats")
-option(VQF_NO_MOTION_BIAS_ESTIMATION "Disable motion bias estimation")
-
-add_subdirectory(vqf/cpp)
-
-if(VQF_BUILD_EXAMPLES)
-    add_subdirectory(vqf/cpp/examples)
+if(NOT CMAKE_CXX_STANDARD)
+  set(CMAKE_CXX_STANDARD 17)
 endif()
+
+find_package(ament_cmake REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(sensor_msgs REQUIRED)
+find_package(geometry_msgs REQUIRED)
+find_package(tf2 REQUIRED)
+find_package(tf2_ros REQUIRED)
+
+add_executable(vqf_node
+  src/vqf_node.cpp
+  src/vqf.cpp)
+target_include_directories(vqf_node PRIVATE src)
+ament_target_dependencies(vqf_node rclcpp sensor_msgs geometry_msgs tf2 tf2_ros)
+
+install(TARGETS vqf_node DESTINATION lib/${PROJECT_NAME})
+
+install(DIRECTORY config launch DESTINATION share/${PROJECT_NAME})
+
+ament_package()

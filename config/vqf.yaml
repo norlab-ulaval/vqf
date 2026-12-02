@@ -1,0 +1,31 @@
+/**:
+  ros__parameters:
+    use_mag: true
+    publish_tf: true
+    fixed_frame: "odom"
+    world_frame: "enu" # enu | ned | nwu
+    tau_acc: 3.0 # s
+    tau_mag: 9.0 # s
+    motion_bias_est_enabled: true
+    rest_bias_est_enabled: true
+    mag_dist_rejection_enabled: true
+    bias_sigma_init: 0.5 # deg/s
+    bias_forgetting_time: 100.0 # s
+    bias_clip: 2.0 # deg/s
+    bias_sigma_motion: 0.1 # deg/s
+    bias_vertical_forgetting_factor: 0.0001
+    bias_sigma_rest: 0.03 # deg
+    rest_min_t: 1.5 # s
+    rest_filter_tau: 0.5 # s
+    rest_th_gyr: 2.0 # deg/s
+    rest_th_acc: 0.5 # m/s^2
+    mag_current_tau: 0.05 # s
+    mag_ref_tau: 20.0 # s
+    mag_norm_th: 0.1
+    mag_dip_th: 10.0 # deg
+    mag_new_time: 20.0 # s
+    mag_new_first_time: 5.0 # s
+    mag_new_min_gyr: 20.0 # deg/s
+    mag_min_undisturbed_time: 0.5 # s
+    mag_max_rejection_time: 60.0 # s
+    mag_rejection_factor: 2.0
